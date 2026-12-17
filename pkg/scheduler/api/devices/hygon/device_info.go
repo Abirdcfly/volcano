@@ -425,7 +425,6 @@ func (ds *HCUDevices) Allocate(kubeClient kubernetes.Interface, pod *v1.Pod) err
 }
 
 func (ds *HCUDevices) TryAddPod(device *HCUDevice, reqmem uint, reqcores uint) (bool, string) {
-
 	if device.UsedNum+1 <= device.Number && device.UsedCore+reqcores <= device.Cores && device.UsedMem+reqmem <= device.Memory {
 		device.UsedNum++
 		device.UsedMem += reqmem
